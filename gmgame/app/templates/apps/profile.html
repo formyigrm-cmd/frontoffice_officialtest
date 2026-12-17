@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% from 'apps/_m.html' import post, av %}{% block title %}@{{a.handle}}{% endblock %}
+{% block body %}<section class="banner" style="--h:{{ a.name|hue }}"><div style="display:flex;gap:18px;align-items:center">{{ av(a.name,'lg') }}<div><span class="crumb">{{a.kind}}{% if a.team %} · {{a.team}}{% endif %}</span><h1>{{a.name}}{% if a.verified %} ✓{% endif %}</h1><p class="sub">@{{a.handle}} · {{a.followers|num}} followers · {{a.bio}}</p></div></div></section>
+<h2 class="sec">Posts</h2><div class="feed">{% for r in rows %}{{ post(r, players) }}{% endfor %}</div>{% endblock %}

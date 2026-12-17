@@ -1,0 +1,25 @@
+{
+  "_note": "Owner-supplied data corrections applied at ingest. File values are kept ONLY in private.db (corrections table) for audit.",
+  "players": [
+    {
+      "name": "BJ Island",
+      "team": "MEM",
+      "reason": "Owner: BJ Island is really an ~18/7/6 player; file production (32.5 ppg) is overstated. Other players are correct.",
+      "set": {
+        "pts": 18.0,
+        "reb": 7.0,
+        "ast": 6.0,
+        "fg": 47.5,
+        "tp": 36.5,
+        "ft": 79.0,
+        "ts": 58.5,
+        "usg": 24.5,
+        "ortg": 112.0
+      },
+      "traits": {
+        "trade_perception": "overvalued_by_bad_teams_only",
+        "note": "High trade value to rebuilding/bad teams only; contenders see ordinary 18/7/6 forward."
+      }
+    }
+  ]
+}

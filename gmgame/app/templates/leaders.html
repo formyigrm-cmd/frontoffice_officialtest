@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% from '_macros.html' import av %}{% block title %}League leaders{% endblock %}
+{% block body %}<h1>League leaders</h1><p class="sub">{{ season }} per game · minimum 41 games and 15 minutes</p>
+<div class="grid g3">{% for name,key,rows in cats %}<section class="card"><h3>{{name}}</h3><ul class="list">{% for r in rows %}<li><span class="r">{{loop.index}}</span>{{ av(r.name) }}<a class="who" href="/player/{{r.id}}"><div><b>{{r.name}}</b><small>{{r.team}}</small></div></a><span class="v">{{ r.v|f1 }}</span></li>{% endfor %}</ul></section>{% endfor %}</div>{% endblock %}

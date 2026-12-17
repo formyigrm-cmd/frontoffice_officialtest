@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% from 'apps/_m.html' import boxtable %}{% block title %}Box score{% endblock %}{% block body %}<h1>{{teams[g.away]}} at {{teams[g.home]}}</h1><p class="sub">{{g.date}} · Final {{g.as_}}-{{g.hs}}{{ ' (OT)' if g.ot }} · <a href="/ref/pbp/{{g.id}}">Play-by-play</a> · <a href="/courtside/game/{{g.id}}">Courtside recap</a></p>
+{% for t in (g.away, g.home) %}<section class="card" style="margin-bottom:16px"><h3>{{teams[t]}}</h3>{{ boxtable(box[t], names, advs[t]) }}</section>{% endfor %}{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Standings{% endblock %}
+{% block body %}<h1>Standings</h1><p class="sub">{{ season }} final · {{ 'League' if view=='League' else view + 'ern Conference' }}</p>
+<div class="tabs"><a href="?v=East" class="{{ 'on' if view=='East' }}">East</a><a href="?v=West" class="{{ 'on' if view=='West' }}">West</a><a href="?v=League" class="{{ 'on' if view=='League' }}">League</a></div>
+<section class="card"><div class="scroll"><table><thead><tr><th>#</th><th class="l">Team</th><th>W</th><th>L</th><th>PCT</th><th>GB</th><th>PPG</th><th>OPP</th><th>NET</th></tr></thead><tbody>
+{% for t in rows %}<tr class="{{ 'me' if t.is_user }} {{ 'cut' if view!='League' and loop.index==6 else 'cut2' if view!='League' and loop.index==10 }}">
+ <td class="rk">{{ loop.index }}</td><td class="l"><a href="/team/{{t.abbr}}" style="display:flex;align-items:center"><span class="dot" style="--h:{{t.hue}}"></span><b style="font-weight:600">{{t.name}}</b>{% if t.is_user %}&nbsp;<span class="pill n">You</span>{% endif %}</a></td>
+ <td class="num"><b>{{t.w}}</b></td><td class="num">{{t.l}}</td><td class="num">{{ t.w|pct(t.l) }}</td><td class="num">{{ '–' if loop.first else ((lead.w - t.w + t.l - lead.l)/2)|round(1) }}</td><td class="num">{{t.ppg|f1}}</td><td class="num">{{t.opp_ppg|f1}}</td><td class="num"><span class="net {{ 'up' if t.mov>0 else 'dn' }}">{{ '%+.1f'|format(t.mov) }}</span></td></tr>{% endfor %}
+</tbody></table></div></section>
+{% if view!='League' %}<p class="sub" style="margin-top:12px;font-size:13px">Dashed line: playoff cut (top 6). Solid line: Play-In cut (7–10). Below it, the lottery.</p>{% endif %}
+{% endblock %}

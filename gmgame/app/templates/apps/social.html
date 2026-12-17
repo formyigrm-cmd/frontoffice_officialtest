@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from 'apps/_m.html' import post %}{% block title %}Chatter{% endblock %}
+{% block body %}<h1>Chatter</h1><p class="sub">Everyone talking about the league. Posts are written by the simulation; you are watching.</p>
+<div class="tabs">{% for k in ['all','league','analysts','beat','insiders','fans','bots'] %}<a href="/social?k={{k}}{{ '&t=' ~ team if team }}" class="{{ 'on' if kind==k }}">{{k|capitalize}}</a>{% endfor %}</div>
+<form method="get" style="margin:-4px 0 14px"><input type="hidden" name="k" value="{{kind}}"><select name="t" onchange="this.form.submit()" class="sel"><option value="">All teams</option>{% for t in teams %}<option value="{{t.abbr}}" {{ 'selected' if team==t.abbr }}>{{t.name}}</option>{% endfor %}</select></form>
+<div class="grid main-side"><div class="feed">{% for r in rows %}{{ post(r, players) }}{% else %}<p class="empty">Nothing here yet.</p>{% endfor %}
+<p><a href="/social?k={{kind}}&p={{page+1}}{{ '&t=' ~ team if team }}">Older posts →</a></p></div>
+<aside><section class="card"><h3>Trending</h3><ul class="list">{% for r in trend %}<li><div class="who"><div><b>@{{r.handle}}</b><br><small>{{r.text[:110]}}{{ '…' if r.text|length>110 }}</small></div></div></li>{% endfor %}</ul></section></aside></div>{% endblock %}

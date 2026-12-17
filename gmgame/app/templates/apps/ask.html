@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Statline{% endblock %}{% block body %}<h1>Statline</h1><p class="sub">Ask a stat question in plain English · {{label}}</p>
+<form method="get" class="askbox"><input name="q" value="{{q}}" placeholder="Who leads the league in assists?" autofocus><button class="btn">Ask</button></form>
+<div class="chips2">{% for e in examples %}<a class="pill" href="/ask?q={{ e|urlencode }}">{{e}}</a>{% endfor %}</div>
+{% if ans %}<section class="card pad answer"><div class="gk">{{ans.title}}</div><div class="bigans">{{ans.big}}</div>{% if ans.sub %}<div class="sub">{{ans.sub}}</div>{% endif %}{% if ans.rows %}<table><tbody>{% for r in ans.rows %}<tr>{% for c in r %}<td class="{{ 'l' if loop.first else '' }}">{{c}}</td>{% endfor %}</tr>{% endfor %}</tbody></table>{% endif %}</section>{% endif %}{% endblock %}

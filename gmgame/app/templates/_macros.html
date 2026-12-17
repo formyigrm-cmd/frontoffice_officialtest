@@ -1,0 +1,2 @@
+{% macro av(name, cls='') %}<span class="av {{cls}}" style="--h:{{ name|hue }}">{{ name|initials }}</span>{% endmacro %}
+{% macro net(v) %}<span class="net {{ 'up' if v>0 else 'dn' if v<0 }}">{{ '%+.1f'|format(v) }}</span>{% endmacro %}

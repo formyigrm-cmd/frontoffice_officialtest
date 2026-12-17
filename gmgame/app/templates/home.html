@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% from '_macros.html' import av, net %}{% block title %}Home · Front Office{% endblock %}
+{% block body %}
+<section class="hero" style="--h:{{ me.hue }}">
+ <span class="eyebrow">Your franchise · {{ season }} complete</span>
+ <h1>{{ me.name }}</h1><p>{{ me.style or 'Your front office is open.' }}</p>
+ <div class="hero-row">
+  <div><div class="rec num">{{ me.w }}–{{ me.l }}<small>{{ me.seed|ordinal }} in the {{ me.conf }}</small></div>
+   <div class="chips"><span class="chip">Offseason</span><span class="chip">Champion: {{ champ }}</span></div></div>
+  <div class="stats"><div class="stat"><b class="num">{{ me.ppg|f1 }}</b><span>Points</span></div><div class="stat"><b class="num">{{ me.opp_ppg|f1 }}</b><span>Allowed</span></div><div class="stat"><b class="num">{{ '%+.1f'|format(me.mov) }}</b><span>Net</span></div><div class="stat"><b class="num">{{ me.pace|f1 }}</b><span>Pace</span></div></div>
+ </div>
+</section>
+
+<h2 class="sec">Core of your roster</h2>
+<div class="grid g4">{% for p in top %}<a class="card pad" href="/player/{{p.id}}"><div class="who">{{ av(p.name) }}<div><b>{{p.name}}</b><small>{{p.pos}}</small></div></div>
+ <div style="display:flex;gap:16px;margin-top:14px"><div><b class="num" style="font-size:22px">{{p.pts|f1}}</b><br><small style="color:var(--mute)">PTS</small></div><div><b class="num" style="font-size:22px">{{p.reb|f1}}</b><br><small style="color:var(--mute)">REB</small></div><div><b class="num" style="font-size:22px">{{p.ast|f1}}</b><br><small style="color:var(--mute)">AST</small></div></div></a>{% endfor %}</div>
+
+<h2 class="sec">League leaders</h2>
+<div class="grid g4">{% for name,key,rows in lead %}<section class="card"><h3>{{name}}<a href="/leaders">All</a></h3><ul class="list">{% for r in rows %}<li><span class="r">{{loop.index}}</span>{{ av(r.name) }}<div class="who"><div><b>{{r.name}}</b><small>{{r.team}}</small></div></div><span class="v">{{r.v|f1}}</span></li>{% endfor %}</ul></section>{% endfor %}</div>
+
+<div class="grid main-side" style="margin-top:18px">
+ <div class="grid g2">
+  {% for label,rows in (('East',east),('West',west)) %}<section class="card"><h3>{{label}} top six<a href="/standings?v={{label}}">Full</a></h3><div class="scroll"><table><tbody>{% for t in rows %}<tr class="{{ 'me' if t.is_user }}"><td class="rk">{{t.seed}}</td><td class="l"><a href="/team/{{t.abbr}}" style="display:flex;align-items:center"><span class="dot" style="--h:{{t.hue}}"></span>{{t.name}}</a></td><td class="num">{{t.w}}–{{t.l}}</td></tr>{% endfor %}</tbody></table></div></section>{% endfor %}
+ </div>
+ <div class="grid">
+  <section class="card"><h3>Last season</h3><div class="seriesl"><div>Champion <b>{{champ}}</b></div>{% for s in series %}<div>{{s.text}}</div>{% endfor %}</div></section>
+  <section class="card"><h3>Injury report</h3>{% if inj %}<ul class="list">{% for r in inj %}<li><div class="who">{{ av(r.name) }}<div><b>{{r.name}}</b><small>{{r.team}}</small></div></div><span class="pill o" style="margin-left:auto">Out {{r.games_out}} g</span></li>{% endfor %}</ul>{% else %}<p class="empty">Everyone is healthy.</p>{% endif %}</section>
+ </div>
+</div>
+{% endblock %}

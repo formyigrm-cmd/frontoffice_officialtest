@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% from '_macros.html' import av %}{% block title %}{{t.name}}{% endblock %}
+{% block body %}
+<section class="banner" style="--h:{{t.hue}}"><span class="crumb">{{t.conf}}ern Conference</span><h1>{{t.name}}</h1><p class="sub">{{ t.style or (t.w ~ '–' ~ t.l ~ ' last season.') }}</p></section>
+<div class="kpis">
+ <div class="kpi"><span>Record</span><b class="num">{{t.w}}–{{t.l}}</b><em>{{t.seed|ordinal}} in the {{t.conf}}</em></div>
+ <div class="kpi"><span>Points</span><b class="num">{{t.ppg|f1}}</b><em>{{rk.ppg|ordinal}} in the league</em></div>
+ <div class="kpi"><span>Allowed</span><b class="num">{{t.opp_ppg|f1}}</b><em>{{rk.opp|ordinal}} best</em></div>
+ <div class="kpi"><span>Net</span><b class="num">{{ '%+.1f'|format(t.mov) }}</b><em>{{rk.net|ordinal}} · pace {{t.pace|f1}}</em></div>
+</div>
+<h2 class="sec">Roster · {{ roster|length }} players</h2>
+<section class="card"><div class="scroll"><table><thead><tr><th>Player</th><th class="hm">GP</th><th class="hm">MIN</th><th>PTS</th><th>REB</th><th>AST</th><th class="hm">TS%</th></tr></thead><tbody>
+{% for p in roster %}<tr><td><a class="who" href="/player/{{p.id}}">{{ av(p.name, '' if p.gp else 'new') }}<div><b>{{p.name}}</b><small>{{p.pos}} · {% if not p.gp %}New signing{% elif loop.index<=5 %}Starter{% elif loop.index<=9 %}Rotation{% else %}Bench{% endif %}{% if p.games_out %} · <span style="color:var(--warn)">Out {{p.games_out}} g</span>{% endif %}</small></div></a></td>
+ <td class="num hm">{{ p.gp if p.gp else '–' }}</td><td class="num hm">{{ p.mpg|f1 }}</td><td class="num"><b>{{ p.pts|f1 }}</b>{% if p.gp %}<span class="bar" style="--h:{{t.hue}}"><i style="width:{{ (p.pts/mx*100)|round }}%"></i></span>{% endif %}</td><td class="num">{{ p.reb|f1 }}</td><td class="num">{{ p.ast|f1 }}</td><td class="num hm">{{ p.ts|f1 }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

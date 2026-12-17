@@ -1,0 +1,20 @@
+{
+  "_note": "Owner corrections to what the original simulator failed to capture. Targets are last-season final wins. Remaining wins are taken proportionally from all other teams so the league stays zero-sum (1230 wins).",
+  "wins": {"NYK": 61, "CLE": 53, "PHI": 52, "IND": 51, "ATL": 50, "TOR": 49,
+           "LAL": 64, "DAL": 58, "MEM": 56, "NOP": 54, "HOU": 50, "OKC": 47},
+  "extra_opp_shift": {"TOR": -1.5},
+  "style": {
+    "ATL": "Cold, defense-first. Grinds the clock and lives in the half court.",
+    "TOR": "Long, physical, switch-heavy. Wins on the defensive end.",
+    "LAL": "Star-power team built on Porter, Davis and Howard.",
+    "OKC": "Top-heavy: Powell, Steele and Hyland carry the load.",
+    "PHI": "Ascending East contender built around Chase Madsen.",
+    "NYK": "Deep, high-scoring East favorite."
+  },
+  "profile_private": {
+    "ATL": {"coach_philosophy": "defense_first", "pace_style": "slow", "demeanor": "cold"},
+    "TOR": {"coach_philosophy": "defense_first", "defense_tag": "elite"},
+    "OKC": {"roster_shape": "top_heavy_three_stars"},
+    "LAL": {"roster_shape": "big_three", "boost": "high"}
+  }
+}

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% from '_macros.html' import av %}{% block title %}Search{% endblock %}
+{% block body %}<h1>Search</h1><p class="sub">{{ 'Results for “' ~ q ~ '”' if q else 'Type a player or team name.' }}</p>
+<div class="grid g2"><section class="card"><h3>Players</h3>{% if pl %}<ul class="list">{% for p in pl %}<li>{{ av(p.name) }}<a class="who" href="/player/{{p.id}}"><div><b>{{p.name}}</b><small>{{p.pos}} · {{p.team}}</small></div></a></li>{% endfor %}</ul>{% else %}<p class="empty">No players found.</p>{% endif %}</section>
+<section class="card"><h3>Teams</h3>{% if tm %}<ul class="list">{% for t in tm %}<li><span class="dot" style="--h:{{t.hue}}"></span><a href="/team/{{t.abbr}}"><b>{{t.name}}</b></a></li>{% endfor %}</ul>{% else %}<p class="empty">No teams found.</p>{% endif %}</section></div>{% endblock %}

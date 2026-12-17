@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% from 'apps/_m.html' import av %}{% block title %}Courtside{% endblock %}
+{% block body %}<h1>Courtside</h1><p class="sub">{{ d|shortd if d }} · {{label}}</p>
+<div class="datebar">{% if prev %}<a href="?d={{prev}}">← {{ prev|shortd }}</a>{% endif %}<span>{{ d|shortd if d }}</span>{% if nxt %}<a href="?d={{nxt}}">{{ nxt|shortd }} →</a>{% endif %}</div>
+<div class="grid main-side"><div>
+ <div class="grid g2">{% for g in games %}<a class="card pad gamecard" href="/courtside/game/{{g.id}}">
+  <div class="gk">{{ 'Final' ~ (' / OT' if g.ot) if g.status=='final' else 'Scheduled' }}{% if g.kind!='reg' %} · {{ {'cup_group':'NBA Cup','cup_qf':'Cup QF','cup_sf':'Cup SF','cup_final':'Cup Final','playin':'Play-In','playoff':'Playoffs'}.get(g.kind,'') }}{% endif %}{% if g.note=='rivalry' %} · Rivalry{% endif %}</div>
+  {% for t,sc in ((g.away,g.as_),(g.home,g.hs)) %}<div class="gt {{ 'win' if g.status=='final' and sc==(g.hs if g.hs>g.as_ else g.as_) }}"><span><span class="dot" style="--h:{{ t|hue }}"></span>{{teams[t]}}</span><b class="num">{{ sc if sc is not none else '' }}</b></div>{% endfor %}
+  {% if stars.get(g.id) %}{% set s=stars[g.id] %}<div class="gs">{{names[s.pid]}} · {{s.pts}} pts, {{s.reb}} reb, {{s.ast}} ast</div>{% endif %}
+  <div class="gl"><span class="pill">Box score</span>{% if g.status!='final' %}<span class="pill n">Watch live</span>{% endif %}</div></a>{% else %}<p class="empty">No games on this date.</p>{% endfor %}</div>
+ <h2 class="sec">Latest stories</h2><div class="card">{% for a in arts %}<a class="story" href="/courtside/article/{{a.id}}"><b>{{a.headline}}</b><small>{{a.dek}} · {{a.ts|ts}}</small></a>{% endfor %}</div></div>
+<aside><section class="card"><h3>Injury report</h3>{% if inj %}<ul class="list">{% for i in inj %}<li><div class="who"><div><b><a href="/ref/player/{{i.pid}}">{{i.name}}</a></b><small>{{i.team}} · {{i.kind}}</small></div></div><span class="pill o" style="margin-left:auto">{{i.est}}</span></li>{% endfor %}</ul>{% else %}<p class="empty">Clean bill of health.</p>{% endif %}</section>
+{% if power %}<section class="card" style="margin-top:16px"><h3>{{power.headline}}</h3><pre class="pre">{{power.body}}</pre></section>{% endif %}
+<section class="card" style="margin-top:16px"><h3>Standings<a href="/standings">Full</a></h3><div class="scroll"><table><tbody>{% for t in standings if t.seed<=6 %}<tr><td class="rk">{{t.conf[0]}}{{t.seed}}</td><td class="l">{{t.name}}</td><td class="num">{{t.w}}-{{t.l}}</td></tr>{% endfor %}</tbody></table></div></section></aside></div>{% endblock %}

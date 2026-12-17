@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% from '_macros.html' import av %}{% block title %}{{p.name}}{% endblock %}
+{% block body %}
+<section class="banner" style="--h:{{t.hue}}"><div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">{{ av(p.name,'lg') }}
+ <div><span class="crumb">{{p.pos}} · <a href="/team/{{t.abbr}}">{{t.name}}</a></span><h1>{{p.name}}</h1>
+ <div class="chips" style="margin-top:8px">{% if p.games_out %}<span class="chip">Out {{p.games_out}} games</span>{% endif %}{% if p.status=='signed' %}<span class="chip">New signing</span>{% endif %}</div></div></div></section>
+{% if stats %}{% set s=stats[0] %}<div class="kpis"><div class="kpi"><span>Points</span><b class="num">{{s.pts|f1}}</b><em>per game</em></div><div class="kpi"><span>Rebounds</span><b class="num">{{s.reb|f1}}</b><em>per game</em></div><div class="kpi"><span>Assists</span><b class="num">{{s.ast|f1}}</b><em>per game</em></div><div class="kpi"><span>True shooting</span><b class="num">{{s.ts|f1}}%</b><em>{{s.gp}} games · {{s.mpg|f1}} min</em></div></div>{% endif %}
+<div class="grid main-side" style="margin-top:18px">
+ <section class="card"><h3>Career per game</h3>{% if stats %}<div class="scroll"><table><thead><tr><th>Season</th><th>Tm</th><th>GP</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th><th>FT%</th></tr></thead><tbody>
+ {% for s in stats %}<tr><td>{{s.season}}</td><td>{{s.team}}</td><td class="num">{{s.gp}}</td><td class="num">{{s.mpg|f1}}</td><td class="num"><b>{{s.pts|f1}}</b></td><td class="num">{{s.reb|f1}}</td><td class="num">{{s.ast|f1}}</td><td class="num">{{s.stl|f1}}</td><td class="num">{{s.blk|f1}}</td><td class="num">{{s.fg|f1}}</td><td class="num">{{s.tp|f1}}</td><td class="num">{{s.ft|f1}}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">No NBA games yet.</p>{% endif %}</section>
+ <section class="card"><h3>Scouting report</h3><div style="padding:2px 18px 12px">{% for n in notes %}<div class="note">{{n}}</div>{% endfor %}</div></section>
+</div>
+{% endblock %}
